@@ -1184,39 +1184,47 @@ footer{background:#050609;color:var(--ink);padding:72px 0 28px;border-top:1px so
 (function(){
 'use strict';
 
+// Preserve GitHub Pages subdirectory base path even after pushState to '/'
+var BASE_PATH = (function(){
+  var p = window.location.pathname;
+  p = p.replace(/\/[^\/]*$/, '/');
+  return p;
+})();
+
+
 var PRODUCTS = [
  {id:'p1',name:'2-in-1 Oil Sprayer & Dispenser 470ml',cat:'Cooking',sub:'Mist or pour, kitchen-ready.',price:7.99,
   desc:'Dual-function spray and pour for everyday oil control.',sku:'001',short:'OIL\nSPRAYER',bd:'470 ML · 2-IN-1',
   details:'<strong>Material:</strong> Glass bottle with BPA-free food-grade plastic head<br><br><strong>Capacity:</strong> 470ml<br><br><strong>Package Includes:</strong> 1x Oil sprayer bottle<br><br><strong>Care Instructions:</strong> Hand wash with warm soapy water. Dry before refill.<br><br><strong>Best For:</strong> Air fryer, salad dressing, pan cooking, BBQ.',
-  img:'imgs/p1.jpg'},
+  img:BASE_PATH+'imgs/p1.jpg'},
  {id:'p2',name:'Multifunction Can & Bottle Opener',cat:'Cooking',sub:'Clean cut, ergonomic grip.',price:14.99,
   desc:'Sharp stainless steel opener for cans and bottles.',sku:'002',short:'CAN\nOPENER',bd:'STAINLESS · DUAL',
   details:'<strong>Material:</strong> Stainless steel blade, ergonomic soft-grip handle<br><br><strong>Use:</strong> Cans + bottle caps<br><br><strong>Package Includes:</strong> 1x Can opener<br><br><strong>Care Instructions:</strong> Hand wash after use. Keep dry to prevent oxidation.<br><br><strong>Best For:</strong> Canned food, bottle caps, everyday cooking.',
-  img:'imgs/p2.jpg'},
+  img:BASE_PATH+'imgs/p2.jpg'},
  {id:'p3',name:'Electric Rotating Peeler',cat:'Prep',sub:'Automatic, hands-free.',price:24.99,
   desc:'Countertop electric peeler for fruits and vegetables.',sku:'003',short:'ELECTRIC\nPEELER',bd:'AUTO · SPARE BLADES',
   details:'<strong>Type:</strong> Electric countertop peeler<br><br><strong>Includes:</strong> Base unit, peeling blade, 2 spare blades<br><br><strong>Package Includes:</strong> 1x Electric peeler, 2x Spare blades<br><br><strong>Care Instructions:</strong> Wipe base with damp cloth. Blade is dishwasher safe.<br><br><strong>Best For:</strong> Potatoes, apples, batch prep, quick cooking.',
-  img:'imgs/p3.png'},
+  img:BASE_PATH+'imgs/p3.png'},
  {id:'p4',name:'2-Tier Dish Drying Rack',cat:'Storage',sub:'Dual level, auto-drain.',price:29.99,
   desc:'Stainless steel two-tier rack with drip tray.',sku:'004',short:'DISH\nRACK',bd:'2-TIER · AUTO DRAIN',
   details:'<strong>Material:</strong> Stainless steel frame, plastic drip tray<br><br><strong>Type:</strong> 2-tier countertop drainer<br><br><strong>Package Includes:</strong> 1x Dish rack set, 1x Drip tray, 1x Utensil holder<br><br><strong>Care Instructions:</strong> Wipe with damp cloth. Empty tray regularly.<br><br><strong>Best For:</strong> Dish drying, sink organization, compact kitchens.',
-  img:'imgs/p4.png'},
+  img:BASE_PATH+'imgs/p4.png'},
  {id:'p5',name:'Mini Food Processor 24oz',cat:'Prep',sub:'Compact power, stainless blade.',price:39.99,
   desc:'Brushed chrome mini processor with stainless blade.',sku:'005',short:'FOOD\nPROCESSOR',bd:'24 OZ · CHROME',
   details:'<strong>Material:</strong> Brushed chrome housing, BPA-free bowl, stainless blade<br><br><strong>Capacity:</strong> 24oz / 700ml<br><br><strong>Package Includes:</strong> 1x Mini food processor, 1x Chopping blade, 1x Lid<br><br><strong>Care Instructions:</strong> Wipe base. Bowl and blade hand wash recommended.<br><br><strong>Best For:</strong> Herbs, vegetables, hard cheese, sauces and dips.',
-  img:'imgs/p5.png'},
+  img:BASE_PATH+'imgs/p5.png'},
  {id:'p6',name:'7-Piece Modular Kitchen Tool Set',cat:'Cooking',sub:'Seven tools, rotating crock.',price:44.99,
   desc:'Full set of kitchen tools with rotating holder.',sku:'006',short:'TOOL\nSET',bd:'7 PCS · CROCK',
   details:'<strong>Includes:</strong> Grater, cutter, scoop, peeler, shears, opener, rotating crock<br><br><strong>Care:</strong> Dishwasher safe<br><br><strong>Package Includes:</strong> 1x Rotating crock + 6x Kitchen tools<br><br><strong>Care Instructions:</strong> Rinse after use. Tools dishwasher safe.<br><br><strong>Best For:</strong> Cutting, opening, serving, everyday prep.',
-  img:'imgs/p6.png'},
+  img:BASE_PATH+'imgs/p6.png'},
  {id:'p7',name:'Electric Salt & Pepper Grinder Set',cat:'Cooking',sub:'Rechargeable, adjustable coarseness.',price:49.99,
   desc:'Rechargeable grinder duo with LED light.',sku:'007',short:'GRINDER\nSET',bd:'2 PCS · USB',
   details:'<strong>Material:</strong> Stainless steel and matte black plastic<br><br><strong>Capacity:</strong> 110ml per grinder<br><br><strong>Package Includes:</strong> 2x Electric grinders, 1x USB charging cable<br><br><strong>Care Instructions:</strong> Wipe with dry cloth. Do not submerge.<br><br><strong>Best For:</strong> Table seasoning, hot cooking, premium dining.',
-  img:'imgs/p7.png'},
+  img:BASE_PATH+'imgs/p7.png'},
  {id:'p8',name:'Compact Vacuum Sealer Machine',cat:'Storage',sub:'Vertical format, dry or wet.',price:59.99,
   desc:'Countertop vacuum sealer for longer food storage.',sku:'008',short:'VACUUM\nSEALER',bd:'COMPACT · DRY + WET',
   details:'<strong>Material:</strong> Stainless steel and black plastic housing<br><br><strong>Style:</strong> Compact vertical<br><br><strong>Package Includes:</strong> 1x Vacuum sealer machine, 1x Starter bag roll<br><br><strong>Care Instructions:</strong> Wipe exterior. Do not immerse in water.<br><br><strong>Best For:</strong> Meal prep, freezing, leftovers, kitchen organization.',
-  img:'imgs/p8.png'}
+  img:BASE_PATH+'imgs/p8.png'}
 ];
 
 var state = {cart:[], currentProduct:'p1', qty:1};
